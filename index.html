@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZenLife – Live Better, Feel Better</title>
+<meta name="description" content="Meditation, healthy Indian recipes, yoga, mental wellness and daily habits.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Theme colours */
+:root{--forest:#24432f;--sage:#a8bfa0;--cream:#fbf8f0;--beige:#efe5d2;--brown:#a07855;--bg:var(--cream);--card:#fff;--text:#24302a;--head:var(--forest)}
+body.dark{--bg:#14211a;--card:#1e3026;--text:#e9eee6;--head:#cfe0c8;--beige:#2a3b30}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 'Nunito Sans',sans-serif}
+h1,h2,h3,.logo{font-family:Fraunces,serif;color:var(--head);line-height:1.2}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:var(--bg);box-shadow:0 2px 12px #0001}
+.logo{font-size:1.6rem;font-weight:700;text-decoration:none}
+nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav a.on{border-bottom:3px solid var(--brown)}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--sage);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}
+input,textarea{width:100%;margin:6px 0 12px}
+#menu{display:none}
+main{max-width:1100px;margin:auto;padding:20px}
+.page{display:none}
+.page.show{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0}}
+.hero{min-height:65vh;display:flex;align-items:center;padding:6%;border-radius:28px;background:linear-gradient(90deg,#132a1ce6,#132a1c55),url("https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1600&q=75") center/cover,var(--forest);color:#fff}
+.hero h1{color:#fff;font-size:clamp(2.1rem,6vw,4rem);max-width:13em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:20px;margin:20px 0}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 6px 24px #24432f18;text-decoration:none;transition:transform .2s}
+a.card:hover,article.card:hover{transform:translateY(-4px)}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:14px;background:var(--sage)}
+.card svg{width:90px;height:90px;stroke:var(--brown);stroke-width:4;fill:none;stroke-linecap:round}
+.btn{display:inline-block;background:var(--forest);color:#fff;border:0;border-radius:30px;padding:11px 24px;text-decoration:none}
+.btn:hover{background:var(--brown)}
+.tip{background:var(--beige);padding:18px 22px;border-radius:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters .on{background:var(--forest);color:#fff}
+.timer{text-align:center;background:linear-gradient(160deg,var(--card),var(--beige))}
+#circle{width:130px;height:130px;margin:35px auto;border-radius:50%;background:var(--sage);color:#173022;display:grid;place-items:center}
+#circle.run{animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{40%{transform:scale(1.4)}}
+output{display:block;font:700 3rem Fraunces,serif}
+progress{width:100%;accent-color:var(--forest)}
+#habits label{display:flex;gap:10px;padding:8px 0}
+#habits input{width:auto;margin:0}
+.search input{border-radius:30px;padding:12px 20px}
+dialog{width:min(640px,92%);max-height:85vh;border:0;border-radius:20px;background:var(--card);color:var(--text);white-space:pre-line}
+dialog::backdrop{background:#0009}
+footer{background:#1b3324;color:#eee;text-align:center;padding:30px}
+footer .logo{color:#fff}
+#top{position:fixed;right:18px;bottom:18px;display:none}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px}nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">ZenLife</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#meditation">Meditation</a><a href="#food">Food</a><a href="#fitness">Fitness</a><a href="#mind">Mind</a><a href="#routine">Routine</a><a href="#blog">Articles</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <button id="theme">🌓 Theme</button>
+  </nav>
+</header>
+<main>
+<div class="search"><input id="search" type="search" placeholder="Search articles, recipes, exercises…" aria-label="Search"><div id="results" class="grid"></div></div>
+
+<section class="page" id="home">
+  <div class="hero"><div><h1>Your Journey to a Healthier, Happier Life.</h1><p>Small, steady habits matter more than big promises. Start with five quiet minutes today.</p><a class="btn" href="#meditation">Get Started</a></div></div>
+  <h2>Explore wellness</h2>
+  <div class="grid">
+    <a class="card" href="#meditation"><h3>🧘 Meditation</h3><p>Guides, breathing and a timer.</p></a>
+    <a class="card" href="#food"><h3>🥗 Healthy food</h3><p>Indian veg and non-veg recipes.</p></a>
+    <a class="card" href="#fitness"><h3>🚶 Fitness</h3><p>Yoga, stretches and walking.</p></a>
+    <a class="card" href="#mind"><h3>🌿 Mental wellness</h3><p>Stress, focus and sleep.</p></a>
+  </div>
+  <h2>Today's tip</h2><p class="tip" id="tip"></p>
+  <h2>Featured articles</h2><div class="grid" id="featured"></div>
+  <h2>Why healthy living helps</h2>
+  <ul><li>Regular activity lowers the risk of heart disease and type 2 diabetes.</li><li>Enough sleep supports memory and mood.</li><li>Fruits, vegetables and fibre support digestion.</li><li>Time to unwind makes stress easier to manage.</li></ul>
+  <form id="news" class="card"><h3>Weekly wellness letter</h3><p>Demo only: nothing is sent or saved.</p><input type="email" required placeholder="you@example.com" aria-label="Email"><button class="btn">Subscribe</button><p role="status"></p></form>
+</section>
+
+<section class="page" id="meditation">
+  <h1>Meditation</h1><p>Meditation is practice in noticing where your attention is and gently bringing it back. A wandering mind is normal.</p>
+  <div class="timer card">
+    <div id="circle">Breathe</div>
+    <output id="clock">05:00</output>
+    <label>Minutes <select id="mins"><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option></select></label>
+    <p><button class="btn" id="start">Start</button> <button class="btn" id="pause">Pause</button> <button class="btn" id="reset">Reset</button></p>
+  </div>
+  <div class="grid" data-list="meditation"></div>
+</section>
+
+<section class="page" id="food">
+  <h1>Healthy food</h1><p>Build a plate with about half vegetables and fruit, a quarter protein and a quarter whole grains. Nutrition values are rough estimates per serving.</p>
+  <div class="grid" data-list="guide"></div>
+  <h2>Recipes</h2>
+  <div class="filters" id="recipeFilter"><button class="on" data-f="All">All</button><button data-f="Veg">Vegetarian</button><button data-f="Non-veg">Non-vegetarian</button></div>
+  <div class="grid" id="recipes"></div>
+</section>
+
+<section class="page" id="fitness"><h1>Fitness</h1><p>Move gently, breathe normally and stop if something hurts. If you have a health condition, are pregnant or are recovering from injury, ask a doctor first.</p><div class="grid" data-list="fitness"></div></section>
+
+<section class="page" id="mind"><h1>Mental wellness</h1><div class="grid" data-list="mind"></div><p class="tip">If stress or low mood feels too heavy, talk to someone. In India, Tele-MANAS is free: 14416. In an emergency, call 112.</p></section>
+
+<section class="page" id="routine">
+  <h1>Daily routine</h1><div class="grid" data-list="routine"></div>
+  <div class="card"><h2>Today's habits</h2><progress id="bar" max="6" value="0"></progress><p id="count"></p><div id="habits"></div></div>
+</section>
+
+<section class="page" id="blog">
+  <h1>Articles</h1>
+  <div class="filters" id="blogFilter"></div>
+  <div class="grid" id="articles"></div>
+</section>
+
+<section class="page" id="about"><h1>About ZenLife</h1><p>ZenLife brings practical wellness ideas into one calm place, so you can try one without feeling overwhelmed.</p><h2>Mission</h2><p>To make healthy habits simple, affordable and relevant to everyday Indian life.</p><h2>Vision</h2><p>A community where looking after body and mind is ordinary, not a luxury.</p><h2>Philosophy</h2><p>Progress over perfection, food over fads, and honest information over miracle claims. ZenLife is general education, not medical advice.</p></section>
+
+<section class="page" id="contact">
+  <h1>Contact</h1><p>This is a demo form with no backend. Your message is not sent anywhere.</p>
+  <form id="form" class="card" novalidate><label>Name<input id="name"></label><label>Email<input id="email" type="email"></label><label>Message<textarea id="msg" rows="5"></textarea></label><button class="btn">Send message</button><p id="status" role="status"></p></form>
+</section>
+</main>
+<footer><p class="logo">ZenLife</p><p>Live better, feel better.</p><p><a href="#about">About</a> <a href="#contact">Contact</a> <a href="#blog">Articles</a></p><small>General wellness information only.</small></footer>
+<dialog id="modal"><button id="close" aria-label="Close">✕</button><div id="body"></div></dialog>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// Safe storage: the site still works if storage is blocked
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+/* ---------- Content: [title, text] ---------- */
+const content = {
+ meditation: [
+  ["Beginner guide","1. Sit comfortably with your back supported.\n2. Set 5 minutes.\n3. Notice the breath at your nose or belly.\n4. When your mind wanders, label it 'thinking' and return."],
+  ["Breathing exercises","Longer exhale: inhale for 4, exhale for 6, ten times.\nBox breathing: inhale, hold, exhale, hold for 4 each. Skip holds if uncomfortable."],
+  ["Mindfulness","Name 5 things you see, 4 you feel, 3 you hear, 2 you smell and 1 you taste. Or drink your chai without your phone."],
+  ["Morning routine","Drink water, sit for 2 minutes of slow breathing, 5 minutes of breath awareness, then choose one intention for the day."],
+  ["Sleep meditation","Lie down and relax from toes to forehead, one area at a time. Let each exhale be slow. It is fine to fall asleep."]],
+ guide: [
+  ["Breakfast ideas","Vegetable poha with peanuts, idli with sambar, besan chilla, oats upma, or eggs with whole-wheat roti."],
+  ["Lunch and dinner","Dal, sabzi, roti or rice and salad; rajma with brown rice; khichdi with curd; grilled fish with vegetables."],
+  ["Fruits and vegetables","Choose seasonal colours: spinach and methi (folate), carrot and pumpkin (vitamin A), guava, amla and orange (vitamin C), banana (potassium). Aim for about 400 g a day."],
+  ["Protein-rich foods","Approximate protein per 100 g: paneer 18 g, chicken breast (cooked) 31 g, roasted chana 20 g, eggs 13 g, cooked dal 7–9 g, curd 3–4 g."]],
+ fitness: [
+  ["Chair squats","Stand from a chair and sit slowly. 2 sets of 8."],
+  ["Wall push-ups","Hands on wall, body straight, bend elbows. 2 sets of 8."],
+  ["Tadasana (yoga)","Stand tall, raise arms, breathe for 5 breaths."],
+  ["Vrikshasana (yoga)","Foot on ankle or calf, not the knee. Hold a wall. 20 seconds each side."],
+  ["Stretching","Neck side bends, shoulder rolls, calf and hamstring stretch. Hold each 20 seconds without bouncing."],
+  ["Walking and daily movement","Start with 10 minutes and build toward 150 minutes a week. Take stairs, and stand up every 30–60 minutes."]],
+ mind: [
+  ["Stress management","Write the worry down, split what you can and cannot control, then take one small step. A walk or a call with a friend helps."],
+  ["Concentration","Pick one task, keep the phone in another room, work 25 minutes and rest 5."],
+  ["Positive thinking","Aim for fair thinking, not forced cheer. Ask: what would I say to a friend here?"],
+  ["Self-care","Regular meals, time outdoors, saying no when needed and asking for help."],
+  ["Journaling ideas","What gave me energy today? What drained it? What am I thankful for? What can wait?"],
+  ["Healthy sleep","Keep a fixed wake time, get morning light, avoid late caffeine, dim screens and keep the room cool. Adults generally need 7 or more hours."]],
+ routine: [
+  ["Morning","Wake at a steady time, drink water, get daylight, stretch and eat a protein-rich breakfast."],
+  ["Afternoon","Balanced lunch, a 10-minute walk and a water break."],
+  ["Evening","Exercise or walk, light snack such as fruit or chana, unhurried time with family."],
+  ["Night","Early light dinner, screens down, journal, sleep at a regular hour."]]
+};
+/* Stick-figure drawings for the first four exercises (SVG paths) */
+const art = ["M35 25v30h25v30M35 35h28M20 40v45","M80 5v90M30 90l15-35 10-25M55 32l23 6","M50 25v35l-10 30M50 60l10 30M50 35L38 5M50 35L62 5","M50 25v65M50 58l22 10-22 8M50 35L35 15 50 5l15 10-15 20"];
+
+/* Recipes: [name, type, ingredients, method, nutrition] – one serving each */
+const recipes = [
+ ["Moong dal chilla","Veg","½ cup soaked moong dal, ginger, green chilli, onion, salt, 1 tsp oil","Grind dal with ginger and chilli. Add onion and salt. Spread on a hot tawa and cook both sides until golden.","~250 kcal, 14 g protein"],
+ ["Vegetable oats khichdi","Veg","¼ cup oats, ¼ cup moong dal, 1 cup mixed vegetables, jeera, turmeric, salt, 1 tsp ghee","Temper jeera in ghee. Add washed dal, vegetables, spices and 1½ cups water; pressure cook 2 whistles. Stir in oats and simmer 5 minutes.","~300 kcal, 14 g protein"],
+ ["Paneer salad bowl","Veg","80 g paneer, cucumber, tomato, ½ cup boiled chana, lemon, chaat masala","Lightly toast paneer. Toss with everything and serve fresh.","~350 kcal, 22 g protein"],
+ ["Egg bhurji","Non-veg","2 eggs, onion, tomato, chilli, turmeric, 1 tsp oil","Sauté vegetables, add turmeric and beaten eggs, stir until fully set.","~220 kcal, 13 g protein"],
+ ["Light chicken curry","Non-veg","150 g chicken, ¼ cup curd, onion, tomato, ginger-garlic, spices, 2 tsp oil","Marinate chicken in curd 30 minutes. Cook onion, ginger-garlic, tomato and spices. Add chicken, cover and simmer until cooked through (75°C).","~330 kcal, 36 g protein"],
+ ["Tawa fish","Non-veg","150 g fish, lemon, turmeric, chilli, salt, 2 tsp oil","Marinate 15 minutes. Cook on a tawa 3–4 minutes per side until it flakes easily.","~250 kcal, 28 g protein"]
+];
+
+/* Articles: [title, category, Unsplash id, summary, body] */
+const articles = [
+ ["Meditation when your mind won't stop","Meditation","1506126613408-eca07ce68773","A busy mind is not failure.","Many beginners quit because thoughts keep coming. The practice is not to empty your mind; it is to notice you drifted and return. Each return is one repetition. Try three minutes after brushing your teeth, so an existing habit reminds you. Count exhales from one to ten and restart whenever you lose count. After a week, note what felt easier before adding time."],
+ ["Building a balanced Indian thali","Nutrition","1512621776951-a57141f2eefd","Keep familiar food, change the proportions.","Fill half the plate with sabzi and salad. Give a quarter to dal, curd, paneer, eggs, fish or chicken, and a quarter to roti or rice. Rotate grains such as jowar, bajra and ragi if you like them. Keep pickle and papad small because they are salty. Change one meal first; a plan your family will actually eat lasts longer."],
+ ["A calmer bedtime","Sleep","1541781774459-bb2af2f05b55","Cues that tell your body the day is ending.","Choose a wake time you can keep all week. Thirty minutes before bed, dim lights and put the phone away from the pillow. Write tomorrow's tasks on paper so you need not rehearse them. If you cannot sleep after about twenty minutes, get up and do something quiet in low light. Speak to a doctor about ongoing insomnia or loud snoring with daytime sleepiness."],
+ ["Start walking and keep going","Fitness","1476480862126-209bfaa8edc8","Ten minutes is a real start.","Walk at a pace where you can talk but not sing. Do ten minutes, five days this week. Add a few minutes each week if you feel well. Wear comfortable shoes, avoid the hottest hours and carry water. Attach the walk to a fixed cue, such as after dinner. Missing a day is fine; resume the next one."],
+ ["Five-line journaling","Mental wellness","1455390582262-044cdead277a","A short page is easier to repeat.","Write one line each: what happened, how I felt, what I needed, one thing that went well, and one next step. Do not polish the sentences. After two weeks, look for patterns in what drains or restores you. If writing makes worries spiral, stop and do something grounding or talk to someone."],
+ ["Yoga for desk workers","Fitness","1544367567-0f2fcb009e0b","Short breaks for stiff shoulders and hips.","Every hour, stand in Tadasana for five breaths. Roll shoulders back ten times. Holding the desk, step back and lengthen your spine. Finish with a gentle seated twist on each side. Move only within a comfortable range. Frequent short breaks are easier to fit in than one long session."],
+ ["Eating with more attention","Nutrition","1490645935967-10de6ba17061","Slow down enough to taste your meal.","Sit down, keep screens away and look at the food before starting. Put the spoon down now and then. Halfway through, ask whether you are still hungry. No food needs to be labelled good or bad. The aim is to enjoy meals and notice what satisfies you."],
+ ["Ten quiet minutes outdoors","Mental wellness","1441974231531-c6227db76b6e","A simple pause among trees or open sky.","Find a park, terrace or window. Leave your earphones out. Notice three sounds, the air on your skin and the farthest thing you can see. There is nothing to achieve. A regular pause can make a crowded day feel more manageable."]
+];
+const tips = ["Drink a glass of water after waking.","Stand up and stretch for two minutes.","Add one vegetable to lunch.","Take five slow breaths before replying to a stressful message.","Get some morning daylight.","Put your phone away during dinner.","Write down one good thing from today."];
+
+/* ---------- Rendering ---------- */
+let favs = load("favs", []), cat = "All";
+const textCard = ([t, p], svg = "") => `<article class="card">${svg}<h3>${t}</h3><p style="white-space:pre-line">${p}</p></article>`;
+const recipeCard = r => `<article class="card"><h3>${r[0]}</h3><small>${r[1]}, ${r[4]}</small><details><summary>Ingredients and method</summary><p><b>Ingredients:</b> ${r[2]}</p><p>${r[3]}</p></details></article>`;
+const articleCard = i => { const a = articles[i], f = favs.includes(i); return `<article class="card"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-${a[2]}?w=600&q=70"><h3>${a[0]}</h3><p>${a[3]}</p><button data-read="${i}">Read More</button> <button data-fav="${i}" aria-pressed="${f}">${f ? "♥ Saved" : "♡ Save"}</button></article>`; };
+const drawRecipes = f => $("#recipes").innerHTML = recipes.filter(r => f === "All" || r[1] === f).map(recipeCard).join("");
+function drawArticles() {
+  $("#articles").innerHTML = articles.map((a, i) => cat === "All" || a[1] === cat || (cat === "Favourites" && favs.includes(i)) ? articleCard(i) : "").join("") || "<p>No saved articles yet. Tap ♡ Save on one.</p>";
+  $("#featured").innerHTML = [0, 1, 2].map(articleCard).join("");
+}
+$$("[data-list]").forEach(el => el.innerHTML = content[el.dataset.list].map((c, i) => textCard(c, el.dataset.list === "fitness" && art[i] ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${[35,58,50,50][i]}" cy="15" r="9"/><path d="${art[i]}"/></svg>` : "")).join(""));
+$("#blogFilter").innerHTML = ["All", ...new Set(articles.map(a => a[1])), "Favourites"].map((c, i) => `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`).join("");
+drawRecipes("All"); drawArticles();
+$("#tip").textContent = tips[new Date().getDay()];
+
+/* ---------- Clicks: articles, favourites, filters ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const { read, fav, f, c } = b.dataset;
+  if (read) { const a = articles[read]; $("#body").innerHTML = `<h2>${a[0]}</h2><p>${a[4]}</p>`; $("#modal").showModal(); }
+  if (fav) { const i = +fav; favs = favs.includes(i) ? favs.filter(x => x !== i) : [...favs, i]; save("favs", favs); drawArticles(); search(); }
+  if (f || c) { [...b.parentNode.children].forEach(x => x.classList.toggle("on", x === b)); if (f) drawRecipes(f); else { cat = c; drawArticles(); } }
+});
+$("#close").onclick = () => $("#modal").close();
+
+/* ---------- Search ---------- */
+function search() {
+  const q = $("#search").value.trim().toLowerCase();
+  const has = x => x.join(" ").toLowerCase().includes(q);
+  const hits = q ? [...articles.map((a, i) => has(a) ? articleCard(i) : ""), ...recipes.filter(has).map(recipeCard), ...Object.values(content).flat().filter(has).map(x => textCard(x))].join("") : "";
+  $("#results").innerHTML = hits || (q ? "<p>Nothing found. Try “sleep” or “dal”.</p>" : "");
+}
+$("#search").oninput = search;
+
+/* ---------- Navigation ---------- */
+function route() {
+  const id = location.hash.slice(1), page = $$(".page").find(p => p.id === id) || $("#home");
+  $$(".page").forEach(p => p.classList.toggle("show", p === page));
+  $$("#nav a").forEach(a => a.classList.toggle("on", a.hash === "#" + page.id));
+  $("#nav").classList.remove("open"); $("#menu").setAttribute("aria-expanded", false);
+  $("#search").value = ""; search(); window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route); route();
+$("#menu").onclick = () => $("#menu").setAttribute("aria-expanded", $("#nav").classList.toggle("open"));
+$("#theme").onclick = () => save("dark", document.body.classList.toggle("dark"));
+document.body.classList.toggle("dark", load("dark", false));
+window.addEventListener("scroll", () => $("#top").style.display = scrollY > 400 ? "block" : "none");
+$("#top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+/* ---------- Meditation timer (end-time based, so it stays accurate) ---------- */
+let left = 300, end = 0, timer = null;
+const show = () => $("#clock").textContent = [Math.floor(left / 60), left % 60].map(n => String(n).padStart(2, "0")).join(":");
+function stop() { clearInterval(timer); timer = null; $("#circle").classList.remove("run"); }
+$("#start").onclick = () => {
+  if (timer) return;
+  if (!left) left = $("#mins").value * 60;
+  end = Date.now() + left * 1000; $("#circle").classList.add("run"); $("#circle").textContent = "Breathe";
+  timer = setInterval(() => { left = Math.max(0, Math.round((end - Date.now()) / 1000)); show(); if (!left) { stop(); $("#circle").textContent = "Well done"; } }, 250);
+};
+$("#pause").onclick = stop;
+$("#reset").onclick = $("#mins").onchange = () => { stop(); left = $("#mins").value * 60; $("#circle").textContent = "Breathe"; show(); };
+
+/* ---------- Habit tracker (starts fresh each day) ---------- */
+const habits = ["Drink enough water","Move for 30 minutes","Eat fruit and vegetables","Meditate 5 minutes","Screen-free time before bed","Sleep on time"];
+const key = "habits-" + new Date().toLocaleDateString("en-CA");
+const done = load(key, []);
+$("#habits").innerHTML = habits.map((h, i) => `<label><input type="checkbox" value="${i}" ${done.includes(i) ? "checked" : ""}>${h}</label>`).join("");
+function progress() { const d = $$("#habits input:checked").map(x => +x.value); save(key, d); $("#bar").value = d.length; $("#count").textContent = `${d.length} of ${habits.length} done today`; }
+$("#habits").onchange = progress; progress();
+
+/* ---------- Demo forms ---------- */
+$("#form").onsubmit = e => {
+  e.preventDefault();
+  const ok = $("#name").value.trim().length > 1 && /^\S+@\S+\.\S+$/.test($("#email").value.trim()) && $("#msg").value.trim().length >= 10;
+  $("#status").textContent = ok ? "Success! Demo only: your message was not sent." : "Enter your name, a valid email and a message of at least 10 characters.";
+  if (ok) e.target.reset();
+};
+$("#news").onsubmit = e => { e.preventDefault(); e.target.querySelector("[role=status]").textContent = "Subscribed (demo only)."; e.target.reset(); };
+</script>
+</body>
+</html>
