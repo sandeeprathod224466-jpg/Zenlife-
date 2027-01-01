@@ -212,7 +212,7 @@ async function loadArticles() {
       `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`
     ).join("");
 
-    $("#featured").innerHTML = articles.slice(0, 3)
+    $("#featured").innerHTML = articles.slice(0, 200)
       .map((a, i) => articleCard(i)).join("");
 
   } catch (error) {
