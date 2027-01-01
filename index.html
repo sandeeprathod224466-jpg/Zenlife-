@@ -206,7 +206,7 @@ async function loadArticles() {
     drawArticles();
     $("#blogFilter").innerHTML = [
       "All",
-      ...new Set(articles.map(a => a[1])),
+      ...new Set(articles.map(a => a.category)),
       "Favourites"
     ].map((c, i) =>
       `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`
@@ -241,7 +241,7 @@ const articleCard = i => {
 };
 const drawRecipes = f => $("#recipes").innerHTML = recipes.filter(r => f === "All" || r[1] === f).map(recipeCard).join("");
 function drawArticles() {
-  $("#articles").innerHTML = articles.map((a, i) => cat === "All" || a[1] === cat || (cat === "Favourites" && favs.includes(i)) ? articleCard(i) : "").join("") || "<p>No saved articles yet. Tap ♡ Save on one.</p>";
+  $("#articles").innerHTML = articles.map((a, i) => cat === "All" || a.category === cat || (cat === "Favourites" && favs.includes(i)) ? articleCard(i) : "").join("") || "<p>No saved articles yet. Tap ♡ Save on one.</p>";
   $("#featured").innerHTML = articles.slice(0, 200).map((a, i) => articleCard(i)).join(""); 
 }
 $$("[data-list]").forEach(el => el.innerHTML = content[el.dataset.list].map((c, i) => textCard(c, el.dataset.list === "fitness" && art[i] ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${[35,58,50,50][i]}" cy="15" r="9"/><path d="${art[i]}"/></svg>` : "")).join(""));
@@ -254,7 +254,7 @@ $("#tip").textContent = tips[new Date().getDay()];
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const { read, fav, f, c } = b.dataset;
-  if (read) { const a = articles[read]; $("#body").innerHTML = `<h2>${a[0]}</h2><p>${a[4]}</p>`; $("#modal").showModal(); }
+  if (read) { const a = articles[read]; $("#body").innerHTML = `<h2>${a.title}</h2><p>${a.body}</p>`; $("#modal").showModal(); }
   if (fav) { const i = +fav; favs = favs.includes(i) ? favs.filter(x => x !== i) : [...favs, i]; save("favs", favs); drawArticles(); search(); }
   if (f || c) { [...b.parentNode.children].forEach(x => x.classList.toggle("on", x === b)); if (f) drawRecipes(f); else { cat = c; drawArticles(); } }
 });
