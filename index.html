@@ -245,7 +245,7 @@ function drawArticles() {
   $("#featured").innerHTML = articles.slice(0, 200).map((a, i) => articleCard(i)).join(""); 
 }
 $$("[data-list]").forEach(el => el.innerHTML = content[el.dataset.list].map((c, i) => textCard(c, el.dataset.list === "fitness" && art[i] ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${[35,58,50,50][i]}" cy="15" r="9"/><path d="${art[i]}"/></svg>` : "")).join(""));
-$("#blogFilter").innerHTML = ["All", ...new Set(articles.map(a => a[1])), "Favourites"].map((c, i) => `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`).join("");
+$("#blogFilter").innerHTML = ["All", ...new Set(articles.map(a => a.category)), "Favourites"].map((c, i) => `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`).join("");
 drawRecipes("All"); drawArticles();
   loadArticles();
 $("#tip").textContent = tips[new Date().getDay()];
