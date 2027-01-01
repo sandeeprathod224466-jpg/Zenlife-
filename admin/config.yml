@@ -1,6 +1,6 @@
 backend:
-  name: github
-  repo: sandeeprathod224466-jpg/Zenlife-
+  name: turbo-github
+  turbo_site_id: 2b7a0efd-53e6-4ce5-8c77-9b2fbe9e066d
   branch: main
 
 media_folder: "images/uploads"
