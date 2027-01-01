@@ -227,16 +227,16 @@ const textCard = ([t, p], svg = "") => `<article class="card">${svg}<h3>${t}</h3
 const recipeCard = r => `<article class="card"><h3>${r[0]}</h3><small>${r[1]}, ${r[4]}</small><details><summary>Ingredients and method</summary><p><b>Ingredients:</b> ${r[2]}</p><p>${r[3]}</p></details></article>`;
 const articleCard = i => {
   const a = articles[i], f = favs.includes(i);
-  const img = a[2].startsWith("http")
-    ? a[2]
-    : `https://images.unsplash.com/photo-${a[2]}?w=600&q=70`;
+  const img = a.image;
 
   return `<article class="card">
-    <img loading="lazy" alt="" src="${img}">
-    <h3>${a[0]}</h3>
-    <p>${a[3]}</p>
+    <img loading="lazy" alt="${a.title}" src="${img}">
+    <h3>${a.title}</h3>
+    <p>${a.description}</p>
     <button data-read="${i}">Read More</button>
-    <button data-fav="${i}" aria-pressed="${f}">${f ? "♥ Saved" : "♡ Save"}</button>
+    <button data-fav="${i}" aria-pressed="${f}">
+      ${f ? "♥ Saved" : "♡ Save"}
+    </button>
   </article>`;
 };
 const drawRecipes = f => $("#recipes").innerHTML = recipes.filter(r => f === "All" || r[1] === f).map(recipeCard).join("");
