@@ -242,7 +242,7 @@ const articleCard = i => {
 const drawRecipes = f => $("#recipes").innerHTML = recipes.filter(r => f === "All" || r[1] === f).map(recipeCard).join("");
 function drawArticles() {
   $("#articles").innerHTML = articles.map((a, i) => cat === "All" || a[1] === cat || (cat === "Favourites" && favs.includes(i)) ? articleCard(i) : "").join("") || "<p>No saved articles yet. Tap ♡ Save on one.</p>";
-  $("#featured").innerHTML = articles.slice(0, 3).map((a, i) => articleCard(i)).join(""); 
+  $("#featured").innerHTML = articles.slice(0, 200).map((a, i) => articleCard(i)).join(""); 
 }
 $$("[data-list]").forEach(el => el.innerHTML = content[el.dataset.list].map((c, i) => textCard(c, el.dataset.list === "fitness" && art[i] ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${[35,58,50,50][i]}" cy="15" r="9"/><path d="${art[i]}"/></svg>` : "")).join(""));
 $("#blogFilter").innerHTML = ["All", ...new Set(articles.map(a => a[1])), "Favourites"].map((c, i) => `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`).join("");
