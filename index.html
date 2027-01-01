@@ -195,13 +195,7 @@ async function loadArticles() {
     const response = await fetch("./articles.json");
     const data = await response.json();
 
-    articles = data.articles.map(a => [
-      a.title,
-      a.category,
-      a.image || "",
-      a.description,
-      a.body
-    ]);
+    articles = data.articles;
 
     drawArticles();
     $("#blogFilter").innerHTML = [
