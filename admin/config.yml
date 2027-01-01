@@ -1,0 +1,39 @@
+backend:
+  name: github
+  repo: sandeeprathod224466-jpg/Zenlife-
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/Zenlife-/images/uploads"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "articles"
+    label: "Articles"
+    folder: "articles"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+
+      - label: "Description"
+        name: "description"
+        widget: "text"
+
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+
+      - label: "Image"
+        name: "image"
+        widget: "image"
+        required: false
+
+      - label: "Article Content"
+        name: "body"
+        widget: "markdown"
