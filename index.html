@@ -255,7 +255,7 @@ document.addEventListener("click", e => {
   const { read, fav, f, c } = b.dataset;
   if (read) {
   const a = articles[read];
-  $("#body").innerHTML = `<h2>${a.title}</h2>${a.body.split(/\n+/).filter(p => p.trim()).map(p => `<p>${p.trim()}</p>`).join("")}`;
+  $("#body").innerHTML = `<h2>${a.title}</h2>${a.body.split(/\n+/).filter(p => p.trim()).map(p => `<p>${p.trim().replace(/^\\-\s*/, "• ")}</p>`).join("")}
   $("#modal").showModal();
   }
   if (fav) { const i = +fav; favs = favs.includes(i) ? favs.filter(x => x !== i) : [...favs, i]; save("favs", favs); drawArticles(); search(); }
