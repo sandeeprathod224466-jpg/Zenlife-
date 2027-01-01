@@ -252,7 +252,11 @@ $("#tip").textContent = tips[new Date().getDay()];
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const { read, fav, f, c } = b.dataset;
-  if (read) { const a = articles[read]; $("#body").innerHTML = `<h2>${a.title}</h2><p>${a.body}</p>`; $("#modal").showModal(); }
+  if (read) {
+  const a = articles[read];
+  $("#body").innerHTML = `<h2>${a.title}</h2>${a.body.split(/\n+/).filter(p => p.trim()).map(p => `<p>${p.trim()}</p>`).join("")}`;
+  $("#modal").showModal();
+  }
   if (fav) { const i = +fav; favs = favs.includes(i) ? favs.filter(x => x !== i) : [...favs, i]; save("favs", favs); drawArticles(); search(); }
   if (f || c) { [...b.parentNode.children].forEach(x => x.classList.toggle("on", x === b)); if (f) drawRecipes(f); else { cat = c; drawArticles(); } }
 });
