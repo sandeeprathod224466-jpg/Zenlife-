@@ -188,31 +188,66 @@ const recipes = [
 ];
 
 /* Articles: [title, category, Unsplash id, summary, body] */
-const articles = [
- ["Meditation when your mind won't stop","Meditation","1506126613408-eca07ce68773","A busy mind is not failure.","Many beginners quit because thoughts keep coming. The practice is not to empty your mind; it is to notice you drifted and return. Each return is one repetition. Try three minutes after brushing your teeth, so an existing habit reminds you. Count exhales from one to ten and restart whenever you lose count. After a week, note what felt easier before adding time."],
- ["Building a balanced Indian thali","Nutrition","1512621776951-a57141f2eefd","Keep familiar food, change the proportions.","Fill half the plate with sabzi and salad. Give a quarter to dal, curd, paneer, eggs, fish or chicken, and a quarter to roti or rice. Rotate grains such as jowar, bajra and ragi if you like them. Keep pickle and papad small because they are salty. Change one meal first; a plan your family will actually eat lasts longer."],
- ["A calmer bedtime","Sleep","1541781774459-bb2af2f05b55","Cues that tell your body the day is ending.","Choose a wake time you can keep all week. Thirty minutes before bed, dim lights and put the phone away from the pillow. Write tomorrow's tasks on paper so you need not rehearse them. If you cannot sleep after about twenty minutes, get up and do something quiet in low light. Speak to a doctor about ongoing insomnia or loud snoring with daytime sleepiness."],
- ["Start walking and keep going","Fitness","1476480862126-209bfaa8edc8","Ten minutes is a real start.","Walk at a pace where you can talk but not sing. Do ten minutes, five days this week. Add a few minutes each week if you feel well. Wear comfortable shoes, avoid the hottest hours and carry water. Attach the walk to a fixed cue, such as after dinner. Missing a day is fine; resume the next one."],
- ["Five-line journaling","Mental wellness","1455390582262-044cdead277a","A short page is easier to repeat.","Write one line each: what happened, how I felt, what I needed, one thing that went well, and one next step. Do not polish the sentences. After two weeks, look for patterns in what drains or restores you. If writing makes worries spiral, stop and do something grounding or talk to someone."],
- ["Yoga for desk workers","Fitness","1544367567-0f2fcb009e0b","Short breaks for stiff shoulders and hips.","Every hour, stand in Tadasana for five breaths. Roll shoulders back ten times. Holding the desk, step back and lengthen your spine. Finish with a gentle seated twist on each side. Move only within a comfortable range. Frequent short breaks are easier to fit in than one long session."],
- ["Eating with more attention","Nutrition","1490645935967-10de6ba17061","Slow down enough to taste your meal.","Sit down, keep screens away and look at the food before starting. Put the spoon down now and then. Halfway through, ask whether you are still hungry. No food needs to be labelled good or bad. The aim is to enjoy meals and notice what satisfies you."],
- ["Ten quiet minutes outdoors","Mental wellness","1441974231531-c6227db76b6e","A simple pause among trees or open sky.","Find a park, terrace or window. Leave your earphones out. Notice three sounds, the air on your skin and the farthest thing you can see. There is nothing to achieve. A regular pause can make a crowded day feel more manageable."]
-];
-const tips = ["Drink a glass of water after waking.","Stand up and stretch for two minutes.","Add one vegetable to lunch.","Take five slow breaths before replying to a stressful message.","Get some morning daylight.","Put your phone away during dinner.","Write down one good thing from today."];
+let articles = [];
 
+async function loadArticles() {
+  try {
+    const response = await fetch("./articles.json");
+    const data = await response.json();
+
+    articles = data.articles.map(a => [
+      a.title,
+      a.category,
+      a.image || "",
+      a.description,
+      a.body
+    ]);
+
+    drawArticles();
+    $("#blogFilter").innerHTML = [
+      "All",
+      ...new Set(articles.map(a => a[1])),
+      "Favourites"
+    ].map((c, i) =>
+      `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`
+    ).join("");
+
+    $("#featured").innerHTML = articles.slice(0, 3)
+      .map((a, i) => articleCard(i)).join("");
+
+  } catch (error) {
+    console.error("Articles could not load:", error);
+  }
+}
+
+const tips = ["Drink a glass of water after waking.","Stand up and stretch for two minutes.","Add one vegetable to lunch.","Take five slow breaths before replying to a stressful message.","Get some morning daylight.","Put your phone away during dinner.","Write down one good thing from today."];
 /* ---------- Rendering ---------- */
 let favs = load("favs", []), cat = "All";
 const textCard = ([t, p], svg = "") => `<article class="card">${svg}<h3>${t}</h3><p style="white-space:pre-line">${p}</p></article>`;
 const recipeCard = r => `<article class="card"><h3>${r[0]}</h3><small>${r[1]}, ${r[4]}</small><details><summary>Ingredients and method</summary><p><b>Ingredients:</b> ${r[2]}</p><p>${r[3]}</p></details></article>`;
-const articleCard = i => { const a = articles[i], f = favs.includes(i); return `<article class="card"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-${a[2]}?w=600&q=70"><h3>${a[0]}</h3><p>${a[3]}</p><button data-read="${i}">Read More</button> <button data-fav="${i}" aria-pressed="${f}">${f ? "♥ Saved" : "♡ Save"}</button></article>`; };
+const articleCard = i => {
+  const a = articles[i], f = favs.includes(i);
+  const img = a[2].startsWith("http")
+    ? a[2]
+    : `https://images.unsplash.com/photo-${a[2]}?w=600&q=70`;
+
+  return `<article class="card">
+    <img loading="lazy" alt="" src="${img}">
+    <h3>${a[0]}</h3>
+    <p>${a[3]}</p>
+    <button data-read="${i}">Read More</button>
+    <button data-fav="${i}" aria-pressed="${f}">${f ? "♥ Saved" : "♡ Save"}</button>
+  </article>`;
+};
 const drawRecipes = f => $("#recipes").innerHTML = recipes.filter(r => f === "All" || r[1] === f).map(recipeCard).join("");
 function drawArticles() {
   $("#articles").innerHTML = articles.map((a, i) => cat === "All" || a[1] === cat || (cat === "Favourites" && favs.includes(i)) ? articleCard(i) : "").join("") || "<p>No saved articles yet. Tap ♡ Save on one.</p>";
-  $("#featured").innerHTML = [0, 1, 2].map(articleCard).join("");
+  $("#featured").innerHTML = articles.slice(0, 3).map((a, i) => articleCard(i)).join(""); 
 }
 $$("[data-list]").forEach(el => el.innerHTML = content[el.dataset.list].map((c, i) => textCard(c, el.dataset.list === "fitness" && art[i] ? `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="${[35,58,50,50][i]}" cy="15" r="9"/><path d="${art[i]}"/></svg>` : "")).join(""));
 $("#blogFilter").innerHTML = ["All", ...new Set(articles.map(a => a[1])), "Favourites"].map((c, i) => `<button data-c="${c}" class="${i ? "" : "on"}">${c}</button>`).join("");
 drawRecipes("All"); drawArticles();
+  loadArticles();
 $("#tip").textContent = tips[new Date().getDay()];
 
 /* ---------- Clicks: articles, favourites, filters ---------- */
